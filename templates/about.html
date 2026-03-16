@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About us</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+    <style>
+        .nav-link {
+    transition: color 0.2s ease-in-out;
+  }
+
+  .nav-link:hover,
+  .nav-link:focus,
+  .nav-link.active {
+    color: #6f42c1 !important;  
+    font-weight: 500;
+  }
+
+  .navbar-brand:hover {
+    color: #6f42c1 !important;
+
+  }
+
+  body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f5f5f5;
+    }
+
+    .about-section {
+      display: flex;
+      flex-wrap: wrap;
+      background: white;
+      padding: 40px;
+      max-width: 1200px;
+      margin: 40px auto;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    .left-column {
+      flex: 1;
+      padding-right: 30px;
+    }
+
+    .left-column h1 {
+      font-size: 36px;
+      margin-bottom: 10px;
+    }
+
+    .left-column p {
+      font-size: 16px;
+      color: #555;
+      margin-bottom: 20px;
+    }
+
+    .btn {
+      background-color: #6f42c1;
+      color: black;
+      padding: 10px 20px;
+      border: none;
+      text-transform: uppercase;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .happiness-card {
+      margin-top: 40px;
+      background: #fff;
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    .happiness-card img {
+      width: 120px;
+      height: 120px;
+    }
+
+    .happiness-text {
+      font-size: 18px;
+      color: #333;
+    }
+
+    .happiness-text span {
+      color: #6f42c1;
+      font-weight: bold;
+      font-size: 22px;
+    }
+
+    .right-column {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .right-column img {
+      width: 100%;
+      max-width: 400px;
+      border-radius: 10px;
+      height: 400px;
+    }
+
+    @media screen and (max-width: 768px) {
+      .about-section {
+        flex-direction: column;
+      }
+
+      .left-column, .right-column {
+        padding: 0;
+      }
+
+      .happiness-card {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg bg-body-tertiary">
+  <div class="container-fluid">
+    <video width = "60" height="60" autoplay muted loop class = "me-2">
+      <source src="{{ url_for('static', filename='logo.mp4') }}" type="video/mp4">
+      logo
+    </video>
+    <a class="navbar-brand" href="#">AI Virtual Mouse</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item">
+          <a class="nav-link" aria-current="page" href="{{ url_for('index') }}">
+            
+            Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link active" href="{{ url_for('about') }}">
+            
+            About</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#">DashBoard</a>
+        </li>
+        
+        
+      </ul>
+      
+
+      {% if 'user_id' in session %}
+    <span class="btn btn-purple">{{ session['username'] }}</span>
+    <a href="{{ url_for('logout') }}" class="btn btn-outline">Logout</a>
+  {% else %}
+    <a href="{{ url_for('login')}}" class="btn login">Login </a>
+    <a href="{{ url_for('register') }}" class="btn btn-purple">Create Account</a>
+  {% endif %}
+        
+      
+    </div>
+  </div>
+</nav>
+
+<div class="about-section">
+    <div class="left-column">
+      <h1>About Us</h1>
+<p>
+Welcome to our AI Virtual Mouse project — a smart, hands-free solution designed to revolutionize how you interact with your computer. Using advanced computer vision and hand gesture recognition, our system lets you control the cursor and click, all without touching a physical mouse.
+</p>
+<p>
+Built with Python, OpenCV, and MediaPipe, this project showcases the power of AI in enhancing accessibility and creating futuristic user experiences. It's especially helpful for people with physical limitations or for touchless interaction needs in hygiene-sensitive environments.
+</p>
+<p>
+This is a tech demo built by passionate developers exploring how artificial intelligence and human-computer interaction can work together to build smarter, more inclusive digital tools.
+
+      
+    </div>
+
+    <div class="right-column">
+      <img src="{{ url_for('static', filename='about_hand.png') }}" alt="AI">
+    </div>
+  </div>
+
+  <div class="container my-5">
+
+  <section class="">
+  <!-- Footer -->
+  <footer class="text-center text-white" style="background-color: #0a4275;">
+    <!-- Grid container -->
+    <div class="container p-4 pb-0">
+      <!-- Section: CTA -->
+      <section class="">
+        <p class="d-flex justify-content-center align-items-center">
+          <span class="me-3">Register for free</span>
+          <a href="{{ url_for('register') }}" class="btn btn-outline-light btn-rounded">
+            Sign up!
+          </a>
+        </p>
+      </section>
+      <!-- Section: CTA -->
+    </div>
+    <!-- Grid container -->
+
+    <!-- Copyright -->
+    <div class="text-center p-3" style="background-color: rgba(0, 0, 0, 0.2);">
+      © 2025 Copyright:
+      <a class="text-white" href="https://aivirtualmouse.com/">AIVirtualMouse.com</a>
+    </div>
+    <!-- Copyright -->
+  </footer>
+  <!-- Footer -->
+</section>
+  
+</div>
+<!-- End of .container -->
+    
+
+ <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js" integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q" crossorigin="anonymous"></script>   
+</body>
+</html>

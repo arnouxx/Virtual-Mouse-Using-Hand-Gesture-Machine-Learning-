@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Virtual Mouse</title>
+    <style>
+        .nav-link {
+    transition: color 0.2s ease-in-out;
+  }
+
+  .nav-link:hover,
+  .nav-link:focus,
+  .nav-link.active {
+    color: #6f42c1 !important;  
+    font-weight: 500;
+  }
+
+  .navbar-brand:hover {
+    color: #6f42c1 !important;
+
+  }
+  .center-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding-top: 40px;
+            text-align: center;
+        }
+
+        .video-box {
+            margin-top: 20px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 0 10px rgba(0,0,0,0.15);
+        }
+
+        .stop-btn {
+            margin-top: 20px;
+            background-color: #dc3545;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            text-decoration: none;
+            transition: 0.3s ease;
+        }
+
+        .stop-btn:hover {
+            background-color: #c82333;
+        }
+
+        h1, p {
+            margin: 0.5em 0;
+        }
+
+        img {
+            width: 480px;
+            height: auto;
+        }
+
+      
+.tutorial-section h2 {
+    font-size: 2rem;
+    color: #5A189A;
+}
+
+.tutorial-cards {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+}
+
+.tutorial-card {
+    width: 250px;
+    background: white;
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+}
+
+.tutorial-card:hover {
+    border-color: #9D4EDD;
+    box-shadow: 0 0 15px rgba(157, 78, 221, 0.6);
+    transform: translateY(-8px);
+}
+
+.tutorial-card h3 {
+    color: #5A189A;
+    margin-bottom: 10px;
+}
+
+.tutorial-card p {
+    font-size: 0.95rem;
+    color: #333;
+}
+
+.tutorial-card img {
+    width: 100%;
+    max-width: 200px;
+    max-height: 200px;
+    object-fit: contain;
+    margin-bottom: 15px;
+    border-radius: 10px;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+
+        
+
+</style>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg bg-body-tertiary">
+  <div class="container-fluid">
+    <video width = "60" height="60" autoplay muted loop class = "me-2">
+      <source src="{{ url_for('static', filename='logo.mp4') }}" type="video/mp4">
+      logo
+    </video>
+    <a class="navbar-brand" href="#">AI Virtual Mouse</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item">
+          <a class="nav-link active" aria-current="page" href="{{ url_for('index') }}">
+            
+            Home</a>
+        </li>
+        
+        
+        
+      </ul>
+      
+
+      {% if 'user_id' in session %}
+    <span class="btn btn-purple">{{ session['username'] }}</span>
+    <a href="{{ url_for('logout') }}" class="btn btn-outline">Logout</a>
+  {% else %}
+    <a href="{{ url_for('login')}}" class="btn login">Login </a>
+    <a href="{{ url_for('register') }}" class="btn btn-purple">Create Account</a>
+  {% endif %}
+        
+      
+    </div>
+  </div>
+</nav>
+<div class="center-container">
+        <h1>Camera Feed Activated</h1>
+        <p>Welcome, {{ session['username'] }}!</p>
+        <p>The virtual mouse is running in the background.</p>
+
+        <div class="video-box">
+            <img src="{{ url_for('video_feed') }}" alt="Camera Feed">
+        </div>
+
+        <a href="{{ url_for('index') }}" class="stop-btn">Stop Tracking</a>
+    </div>
+
+<!-- Stylish Tutorial Cards Section with Images -->
+<div class="tutorial-section" style="margin-top: 50px; text-align: center;">
+    <h2 style=" color: #000000; margin-bottom: 30px;">Gesture Tutorial</h2>
+
+    <div class="tutorial-cards" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 30px;">
+
+        <!-- Card 1: Move Cursor -->
+        <div class="tutorial-card">
+            <img src="{{ url_for('static', filename='normal.jpg') }}" alt="Move Cursor">
+            <h3>Move Cursor</h3>
+            <p>Use your index finger to move the mouse pointer naturally across the screen.</p>
+        </div>
+
+        <!-- Card 2: Left Click -->
+        <div class="tutorial-card">
+            <img src="{{ url_for('static', filename='pinch-drag.jpg') }}" alt="Left Click">
+            <h3>Left Click</h3>
+            <p>Tap your index finger and thumb quickly for a single left click.</p>
+        </div>
+
+        <!-- Card 3: Right Click -->
+        <div class="tutorial-card">
+            <img src="{{ url_for('static', filename='middle.jpg ') }}" alt="Right Click">
+            <h3>Right Click</h3>
+            <p>Touch your middle finger and thumb to trigger a right click.</p>
+        </div>
+
+        <!-- Card 4: Drag & Drop -->
+        <div class="tutorial-card">
+            <img src="{{ url_for('static', filename='pinch-drag.jpg') }}" alt="Drag & Drop">
+            <h3>Drag & Drop</h3>
+            <p>Pinch and hold with your index finger and thumb, then move to drag items.</p>
+        </div>
+
+    </div>
+</div>
+
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js" integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q" crossorigin="anonymous"></script>
+    
+</body>
+</html>
